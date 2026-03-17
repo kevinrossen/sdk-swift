@@ -4,33 +4,28 @@
 import PackageDescription
 
 let package = Package(
-    name: "BitwardenSdk",
+    name: "BitBetterVaultSdk",
     platforms: [
         .iOS(.v13),
     ],
     products: [
-        // Products define the executables and libraries a package produces, and make them visible to other packages.
         .library(
-            name: "BitwardenSdk",
-            targets: ["BitwardenSdk", "BitwardenFFI"]),
+            name: "BitBetterVaultSdk",
+            targets: ["BitBetterVaultSdk", "BitwardenFFI"]),
     ],
     dependencies: [
-        // Dependencies declare other packages that this package depends on.
-        // .package(url: /* package url */, from: "1.0.0"),
     ],
     targets: [
-        // Targets are the basic building blocks of a package. A target can define a module or a test suite.
-        // Targets can depend on other targets in this package, and on products in packages this package depends on.
         .target(
-            name: "BitwardenSdk",
+            name: "BitBetterVaultSdk",
             dependencies: ["BitwardenFFI"],
             swiftSettings: [.unsafeFlags(["-suppress-warnings"])]),
         .testTarget(
-            name: "BitwardenSdkTests",
-            dependencies: ["BitwardenSdk"]),
+            name: "BitBetterVaultSdkTests",
+            dependencies: ["BitBetterVaultSdk"]),
         .binaryTarget(
-  name: "BitwardenFFI",
-  url: "https://github.com/bitwarden/sdk-swift/releases/download/v2.0.0-4735-26e2b10/BitwardenFFI-2.0.0-26e2b10.xcframework.zip",
-  checksum: "9a8d2554aaca4af461f69b5e1cc626c7866af26ed9ca02f1caa173560e4ae635")
+            name: "BitwardenFFI",
+            url: "https://github.com/bitwarden/sdk-swift/releases/download/v2.0.0-4735-26e2b10/BitwardenFFI-2.0.0-26e2b10.xcframework.zip",
+            checksum: "9a8d2554aaca4af461f69b5e1cc626c7866af26ed9ca02f1caa173560e4ae635"),
     ]
 )
